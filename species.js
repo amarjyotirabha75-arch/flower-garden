@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sikha (Mero Mutu) - the botanical catalogue
+   Shikha (Mero Mutu) - the botanical catalogue
    100 requested varieties (+ Sunflower) - each with its own procedural model
    parameters, colours and the garden sections where it grows.
    zones: for herbs = relative planting weight, for shrubs / trees / arches =

@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Sikha (Mero Mutu) - procedural flower engine
+   Shikha (Mero Mutu) - procedural flower engine
    Builds one merged, vertex-coloured BufferGeometry per flower variety
    (stem + leaves + bloom), ready for InstancedMesh rendering.
-   Exposes:  Sikha.build(THREE, species, variantIndex, seed) -> BufferGeometry
-             Sikha.utils (rng, noise helpers) used by script.js
+   Exposes:  Shikha.build(THREE, species, variantIndex, seed) -> BufferGeometry
+             Shikha.utils (rng, noise helpers) used by script.js
    ========================================================================== */
 (function () {
   'use strict';

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sikha (Mero Mutu) - a little garden made with a lot of love
+   Shikha (Mero Mutu) - a little garden made with a lot of love
    Scene, terrain, planting, wildlife, controls.  Needs flowers.js + species.js
    ========================================================================== */
 (async function () {
@@ -29,7 +29,7 @@
     high: { pr: 1.75, shadow: 3072, flower: 1.25, grass: 3.8, carpet: 1.5, trees: 1.2, fauna: 1.4, petals: 520, pollen: 420 },
   };
   const params = new URLSearchParams(location.search);
-  let qName = params.get('q') || (function () { try { return localStorage.getItem('sikha-q'); } catch (e) { return null; } })() || 'medium';
+  let qName = params.get('q') || (function () { try { return localStorage.getItem('shikha-q'); } catch (e) { return null; } })() || 'medium';
   if (!QUALITY[qName]) qName = 'medium';
   const Q = QUALITY[qName];
 
@@ -680,7 +680,7 @@
   $('guideClose').addEventListener('click', () => $('guide').classList.remove('open'));
   $('btnHide').addEventListener('click', () => document.body.classList.toggle('ui-hidden'));
   $('btnQ').textContent = 'Quality: ' + qName;
-  $('btnQ').addEventListener('click', () => { const keys = Object.keys(QUALITY), n = keys[(keys.indexOf(qName) + 1) % keys.length]; try { localStorage.setItem('sikha-q', n); } catch (e) { } location.search = '?q=' + n; });
+  $('btnQ').addEventListener('click', () => { const keys = Object.keys(QUALITY), n = keys[(keys.indexOf(qName) + 1) % keys.length]; try { localStorage.setItem('shikha-q', n); } catch (e) { } location.search = '?q=' + n; });
   $('btnFull').addEventListener('click', () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen(); });
 
   window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); });
@@ -733,6 +733,6 @@
     governor(dt);
   }
   setLoad(1, 'Welcome to the garden');
-  window.__sikha = { renderer, scene, camera, controls, intro, stroll, species: SP, stats: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, groups: lodGroups.length, pr: pixelRatio, q: qName }) };
+  window.__shikha = { renderer, scene, camera, controls, intro, stroll, species: SP, stats: () => ({ calls: renderer.info.render.calls, tris: renderer.info.render.triangles, groups: lodGroups.length, pr: pixelRatio, q: qName }) };
   frame();
 })();
