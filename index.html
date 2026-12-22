@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shikha (Mero Mutu) — a little garden made with a lot of love</title>
+  <meta name="description" content="A little garden made with a lot of love.">
+  <meta name="theme-color" content="#f7c6d4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Three.js is loaded as ES modules from a CDN; the map lets script.js say import('three'). -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D flower garden"></canvas>
+
+  <!-- atmosphere overlays (pure CSS, zero GPU cost in WebGL) -->
+  <div class="glow" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="title" id="title">
+    <p class="kicker">for someone deeply loved</p>
+    <h1><span class="script">Shikha</span> <span class="paren">(Mero Mutu)</span></h1>
+    <p class="subtitle">A little garden made with a lot of love.</p>
+    <div class="flourish" aria-hidden="true"><i></i><b>❀</b><i></i></div>
+  </header>
+
+  <nav class="dock" id="dock">
+    <button id="btnStroll" title="Take a gentle walk along the stone path">🌿 Stroll</button>
+    <button id="btnGuide" title="See and visit all the flowers">❀ Flower guide</button>
+    <button id="btnQ" title="Change graphics quality">Quality</button>
+    <button id="btnFull" title="Full screen">⤢</button>
+    <button id="btnHide" title="Hide / show the interface">◐</button>
+  </nav>
+
+  <p class="hint" id="hint">drag to look around · scroll to wander · click a flower to learn its name</p>
+  <div class="toast" id="toast" role="status"></div>
+
+  <aside class="guide" id="guide" aria-label="Flower guide">
+    <div class="guide-head">
+      <h2><span id="guideCount">100</span> flowers in bloom</h2>
+      <button id="guideClose" aria-label="Close">✕</button>
+    </div>
+    <p class="guide-sub">Tap a name to fly to it.</p>
+    <div class="chips" id="guideList"></div>
+  </aside>
+
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="bloom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2><span class="script">Sikha</span> <span class="paren">(Mero Mutu)</span></h2>
+      <p id="loadText">Waking the garden…</p>
+      <div class="bar"><div id="loadBar"></div></div>
+    </div>
+  </div>
+
+  <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;color:#fff">Please enable JavaScript to enter the garden.</p></noscript>
+
+  <!-- plain scripts: they also work when index.html is opened straight from disk -->
+  <script src="flowers.js"></script>
+  <script src="species.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
